@@ -2,6 +2,13 @@
 
 适用于已安装兼容 5.x 宿主的用户。推荐使用最新签名包，旧版本供查阅。各版本包含完整面板和核心，无需依次安装。降级和覆盖安装受宿主版本检查限制。
 
+## 5.0.16 · 页面切换、全局主题色与更新线路
+
+- 切换页面时取消淡入等待。预设内容没有变化时直接复用列表，保留滚动位置，减少重复排版和配置序列化。没有选区或文档变化时跳过重复界面刷新。
+- 设置中的「生成键」改为「主题色」，沿用已选颜色。生成、导航、确认按钮、预设选中项、参考图选框、滑块和当前任务进度统一配色。小字与选中区域采用同色系高对比度配色，成功、警告、错误和删除保留含义明确的颜色。
+- 默认更新线路不可用时，依次尝试 GitHub API 和 jsDelivr。下载中断也会尝试换线。备用清单可能有缓存延迟。自定义地址不转发到这些备用服务。更新继续保留用户确认、包签名、目标版本及插件兼容性校验。
+- 如果网络完全不可用，5.0.13 及以上可用「设置 → 读取更新包」加载已下载的签名包。5.0.9 至 5.0.12 缺少本地选包按钮，可换网络后重试，或向发布者索取适用于 Windows 正式版的离线更新工具。请勿删除插件数据目录。
+
 ## 5.0.15 · 自定义背景图
 
 - 在「设置 → 背景图」点击「导入图片」。导入后可以更换或移除，移除会恢复之前选好的背景色。原文件不会改变。
@@ -47,4 +54,4 @@
 
 ## 签名包下载
 
-[下载 5.0.15](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.15.yxupdate) · [下载 5.0.14](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.14.yxupdate) · [下载 5.0.13](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.13.yxupdate) · [下载 5.0.12](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.12.yxupdate) · [下载 5.0.11](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.11.yxupdate) · [下载 5.0.10](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.10.yxupdate) · [下载 5.0.9](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.9.yxupdate) · [下载 5.0.8](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.8.yxupdate) · [下载 5.0.7](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.7.yxupdate)
+[下载 5.0.16](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.16.yxupdate) · [下载 5.0.15](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.15.yxupdate) · [下载 5.0.14](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.14.yxupdate) · [下载 5.0.13](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.13.yxupdate) · [下载 5.0.12](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.12.yxupdate) · [下载 5.0.11](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.11.yxupdate) · [下载 5.0.10](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.10.yxupdate) · [下载 5.0.9](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.9.yxupdate) · [下载 5.0.8](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.8.yxupdate) · [下载 5.0.7](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.7.yxupdate)
