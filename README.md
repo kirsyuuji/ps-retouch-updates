@@ -8,29 +8,28 @@
 
 | 使用场景 | 文件 | 操作 |
 | --- | --- | --- |
-| 第一次安装，Windows + Photoshop 2026 | **[下载 Windows 完整版 ZIP](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip)** | 完整解压，运行 Install.bat |
-| 已安装，设置中有「读取更新包」 | [下载签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate) | 保留 .yxupdate 后缀，在面板内读取 |
-| Windows 正式版 5.0.9 至 5.0.12 连不上更新服务 | **[下载 Windows 离线救援包 ZIP](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Windows-Offline-5.0.16.zip)** | 完整解压，运行 Update.bat |
-| 只需要额外的 48 条预设 | [下载人像与 COS 精修预设](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Retouch-Presets-COS-v1.json) | 设置 → 更多设置 → 导入预设 |
+| Windows · Photoshop 2026 | **[Windows 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip)** | 完整解压后运行 Install.bat |
+| macOS · Photoshop 2026 | **[macOS 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | Finder 手动安装，尚未在 Mac 真机验证 |
+| 已安装兼容版本 | [签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate) | 设置 → 读取更新包，选择 .yxupdate 文件 |
+| 可选预设 · 48 条 | [人像与 COS 精修预设](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Retouch-Presets-COS-v1.json) | 设置 → 更多设置 → 导入预设 |
 
-可联网的已有用户直接在「设置 → 检查更新」中确认安装，无需逐版升级。GitHub 自动生成的 Source code 压缩包仅是发布仓库的快照。首次安装请选上表第一项。
+首次安装请选择对应系统的完整包。GitHub 自动生成的 Source code 压缩包仅是发布仓库的快照。
 
 ## 首次安装
 
-1. 保存作品，完全退出 Photoshop。将完整版 ZIP 解压到本地。
-2. 双击 **Install.bat**。脚本检测 Photoshop 2026 的默认安装目录，写入程序目录时 Windows 可能要求管理员确认。
-3. 重新打开 Photoshop，在「插件」菜单中打开「修图」。到设置页核对版本，再选择服务商，填写自己的密钥，测试并保存。
-4. 在测试文档中框选区域，确认首页的实际取图范围，再输入提示词或选择预设生成。
+先保存作品并完全退出 Photoshop，解压对应系统的 ZIP。若目标位置有同名插件，请先确认版本，避免合并覆盖。
 
-自定义安装路径可按包内《安装说明》手动复制整个 Syuuji-AI-4 文件夹。安装后应能找到 `Plug-ins/Syuuji-AI-4/manifest.json`。本次只提供 Windows 安装包。
+- **Windows**　双击 Install.bat。脚本检测 Photoshop 2026 默认安装目录，写入时可能需要管理员确认。自定义安装路径可按包内说明手动复制。
+- **macOS**　在 Finder 按 ⇧⌘G，前往 `/Applications/Adobe Photoshop 2026/Plug-ins/`，将解压出的整个 `Syuuji-AI-4` 文件夹复制进去。自定义路径请选择相应版本的 Plug-ins 目录。可参考 [UXP 手动安装说明](https://battleaxe.co/help/manual-install-uxp)。
 
-## 更新与离线修复
+安装完成后应能找到 `Plug-ins/Syuuji-AI-4/manifest.json`。重开 Photoshop，选择「插件 → 修图」。在设置里选择服务商，填写自己的密钥，测试并保存。先在测试文档中框选小范围，确认实际取图区域，写提示词或选预设生成。
 
-- 更新前保存设置并处理待回贴结果。插件会重载面板，沿用已保存的密钥和自定义配置。
-- 若 5.0.9 至 5.0.12 无法联网，先保存作品并退出 Photoshop。解压救援包，用原 Windows 账号运行 **Update.bat**，核对目标版本及目录后输入 **Y**。重开 PS 确认版本。需要回退时使用「设置 → 更多设置 → 回退版本」。
-- 救援包只处理匹配的已安装版本。新版有「读取更新包」时，直接选用签名包。不要删除 Adobe UXP 数据目录。
-- 离线安装仅表示安装时无需联网。生图时插件会向所选服务商发送提示词、实际取图范围及所选参考图。非标准画幅可能包含选区周边像素。背景图仅在本机使用。
-- [SHA-256 校验值](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/SHA256SUMS.txt) · [在线更新清单](./latest.json) · [历史签名包](./CHANGELOG.md#签名包下载)
+## 更新与数据
+
+- 打开「设置 → 检查更新」并确认安装。已有「读取更新包」的版本也可用上表的签名包。无需逐版升级。
+- 更新前请保存设置并处理待回贴结果。更新会重载面板，沿用本机已保存的密钥和自定义配置。
+- 使用云端模型时，提示词、实际取图范围及所选参考图会发送给所选服务商。非标准画幅可能包含选区周边像素。背景图仅在本机使用。
+- [在线更新清单](./latest.json) · [历史签名包](./CHANGELOG.md#签名包下载)
 
 ## 5.0.16 更新摘要
 

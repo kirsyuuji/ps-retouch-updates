@@ -8,7 +8,7 @@ title: ''
 
 ### 环境
 
-- Windows 版本与 Photoshop 版本
+- Windows 或 macOS 版本、芯片型号与 Photoshop 版本
 - 插件版本与安装方式
 - 服务商、模型及分辨率（如涉及生成）
 
