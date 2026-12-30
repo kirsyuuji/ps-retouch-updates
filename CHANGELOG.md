@@ -1,14 +1,17 @@
 # Photoshop 修图插件更新记录
 
-## 5.1.3 · Windows 快捷键恢复
+## 5.1.3 · Windows 与 macOS
 
-[Windows x64 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows.zip) · [发布说明](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3)
+[Windows x64 完整包 R2](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows-R2.zip) · [Mac 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-macOS.zip) · [签名更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/Yingxiu-5.1.3.yxupdate) · [发布说明](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3)
 
+- 旧版通过「检查更新」获取 5.1.3 签名面板。Windows 用户确认后可从 GitHub 下载完整 ZIP，下载内容经过校验，也可复制链接。已完成完整安装的用户无需重复更新。
+- Windows 安装脚本 R2 自动查找 Photoshop 2026，支持手选程序路径。无法使用 BAT 时，按包内说明手动复制。插件程序文件与最初发布的 5.1.3 完全相同。
+- macOS 提供完整包和热更新，沿用现有插件 ID、预设和服务商配置。已检查包结构、签名及模拟交互，尚未在 Mac 真机验证。
 - 在提示词框输入后，单击插件面板空白处可继续使用 PS 快捷键。保留中文输入、文本编辑及对话框操作。插件不会模拟 Alt+Tab 或代按 Delete。
 - 使用 Windows 原生组件释放并重新聚焦可见文档。多份文档并排时交回 PS 主窗口，避免选错文档。移除鼠标轮询和延迟重试。
 - 调整原生接口注册方式，启动时检查主线程响应。悬停版本号即可查看连接状态或 F 编号。
 - Windows 用户需退出 Photoshop 2026，完整解压后运行 `Install.bat`。安装器核对版本、备份旧插件，保留密钥和自定义配置。可用随包的 `Rollback.bat` 回退。
-- 5.0.17 至 5.1.2 为本地迭代，修复已合并到 5.1.3，无需逐版安装。macOS 继续使用 5.0.16。
+- 5.0.17 至 5.1.2 为本地迭代，修复已合并到 5.1.3，无需逐版安装。
 
 ## 5.0.16 · 页面切换、全局主题色与更新线路
 

@@ -2,25 +2,38 @@
 
 在 Photoshop 里框选一块区域，写下修改要求，结果会自动回贴到原文档的新图层。内置 189 条常规预设，支持多图参考、前后对比和跨 PSD 并发。
 
-**免费开源** · [MIT 许可](./LICENSE) · [Windows 5.1.3 正式版](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
+**免费开源** · [MIT 许可](./LICENSE) · [5.1.3 正式版](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
 
 ## 下载与安装
 
 **Windows 5.1.3** 修复了输入提示词后快捷键失效的问题。点击插件面板空白处，即可继续用 B、V 等快捷键修图。
 
-| Photoshop 2026 | 完整安装包 | 安装方式 |
+| Photoshop 2026 | 完整包 | 如何安装 |
 | --- | --- | --- |
-| Windows x64 | **[下载 5.1.3](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows.zip)** | 解压后双击 `Install.bat`，适用于默认安装目录 |
-| macOS | **[下载 5.0.16](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | 用 Finder 复制插件文件夹，尚未在 Mac 真机验证 |
+| Windows x64 | **[下载 5.1.3 · R2](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows-R2.zip)** | 完整解压，退出 PS，双击 `Install.bat` |
+| macOS | **[下载 5.1.3](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-macOS.zip)** | 退出 PS，用 Finder 复制插件文件夹。尚未在 Mac 真机验证 |
 
-**Windows 旧版升级**　这次包含原生组件，需用完整包升级一次。保存作品并完全退出 PS，运行 BAT，看到 `Done` 后重开 PS。在「插件 → 修图 → 设置」确认 **v5.1.3**。已保存的密钥、预设和偏好会保留。
+**已安装旧版？** 在「设置 → 检查更新」确认安装 5.1.3。插件会校验签名，保留已保存的密钥、预设和偏好。
+
+- **Windows**　面板更新后，点「下载完整包」从 GitHub 保存 ZIP。若看到「待安装」，再次点「检查更新」即可继续。保存作品、退出 PS，解压后运行 `Install.bat`。已安装 5.1.3 完整版的用户无需重装。
+- **macOS**　确认热更新，面板重载后即可使用。Mac 使用系统焦点处理，不需要 Windows 原生组件。
+- **网络不通**　可使用「读取更新包」选择[签名文件](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/Yingxiu-5.1.3.yxupdate)，或直接下载上表的完整包。Windows 的签名文件只更新面板和脚本，仍需完整包安装原生组件。
+
+<details>
+<summary>Windows 安装失败、找不到 Photoshop 或无法运行 BAT</summary>
+
+1. 先解压整个 ZIP，保留目录结构。R2 会检查系统注册信息和常用安装位置。选择自定义路径时运行 `Choose-PS.bat`，选中 Photoshop 2026（27.x）的 `Photoshop.exe`。
+2. 如果系统不允许运行脚本，在安装授权允许的前提下可手动安装。退出 PS，打开 `Photoshop.exe` 同级的 `Plug-ins`。已有同名插件时，确认其 ID 为 `com.syuuji.ai.studio4`，将旧文件夹移到该目录之外备份。
+3. 将完整包里的整个 `Syuuji-AI-4` 复制到 `Plug-ins`，检查 `Plug-ins/Syuuji-AI-4/manifest.json`，重新打开 PS 确认版本。手动回退时请移出新版，再放回备份。不要合并文件夹或关闭系统防护。
+
+</details>
 
 <details>
 <summary>快捷键仍无反应，或需要回退</summary>
 
-将鼠标悬停在版本号上。正常时会显示「Windows 原生焦点组件已连接 · 主线程已响应」。如果显示兼容模式，请在反馈中附上 F 编号、操作系统和 PS 版本。原生组件没有 Windows 发布者签名，请勿关闭系统安全防护。
+Windows 完整安装后，将鼠标悬停在版本号上。正常时会显示「Windows 原生焦点组件已连接 · 主线程已响应」。如果显示兼容模式，请在反馈中附上 F 编号、操作系统和 PS 版本。原生组件没有 Windows 发布者签名，请勿关闭系统安全防护。
 
-升级时安装器会备份原插件。要恢复上个版本，退出 PS，双击完整包里的 `Rollback.bat`。首次安装没有旧版可回退。
+用 BAT 升级时，安装器会备份原插件。要恢复上个版本，退出 PS，双击完整包里的 `Rollback.bat`。首次安装没有旧版可回退。
 
 </details>
 
@@ -29,11 +42,9 @@
 
 在 Finder 按 ⇧⌘G，前往 `/Applications/Adobe Photoshop 2026/Plug-ins/`，将解压出的整个 `Syuuji-AI-4` 文件夹复制进去。使用自定义安装路径时，打开对应 Photoshop 版本的 Plug-ins 文件夹。
 
-重开 Photoshop 前，确认能找到 `Plug-ins/Syuuji-AI-4/manifest.json`，避免多套一层文件夹。已有同名插件时先核对版本，避免合并覆盖。GitHub 自动生成的 Source code 压缩包是仓库快照，首次安装请下载表中的完整包。
+重开 Photoshop 前，确认能找到 `Plug-ins/Syuuji-AI-4/manifest.json`，避免多套一层文件夹。已有同名插件时先核对版本，并将旧文件夹移至 Plug-ins 以外的目录备份，避免合并覆盖。GitHub 自动生成的 Source code 压缩包是仓库快照，首次安装请下载表中的完整包。
 
 </details>
-
-**日常热更新**　在「设置 → 检查更新」查看并确认兼容的面板和脚本更新。插件会校验签名。旧版面板可能显示「已是最新版本」，仍需使用上方 Windows 完整包才能获得本次原生修复。
 
 ## 第一次修图
 
