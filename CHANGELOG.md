@@ -4,10 +4,12 @@
 
 ## 5.0.16 · 页面切换、全局主题色与更新线路
 
+[下载 Windows 完整版 ZIP](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip) · [下载签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate) · [下载 Windows 离线救援包 ZIP](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Windows-Offline-5.0.16.zip)
+
 - 切换页面时取消淡入等待。预设内容没有变化时直接复用列表，保留滚动位置，减少重复排版和配置序列化。没有选区或文档变化时跳过重复界面刷新。
 - 设置中的「生成键」改为「主题色」，沿用已选颜色。生成、导航、确认按钮、预设选中项、参考图选框、滑块和当前任务进度统一配色。小字与选中区域采用同色系高对比度配色，成功、警告、错误和删除保留含义明确的颜色。
 - 默认更新线路不可用时，依次尝试 GitHub API 和 jsDelivr。下载中断也会尝试换线。备用清单可能有缓存延迟。自定义地址不转发到这些备用服务。更新继续保留用户确认、包签名、目标版本及插件兼容性校验。
-- 如果网络完全不可用，5.0.13 及以上可用「设置 → 读取更新包」加载已下载的签名包。5.0.9 至 5.0.12 缺少本地选包按钮，可换网络后重试，或向发布者索取适用于 Windows 正式版的离线更新工具。请勿删除插件数据目录。
+- 如果网络完全不可用，5.0.13 及以上可用「设置 → 读取更新包」加载已下载的签名包。5.0.9 至 5.0.12 缺少本地选包按钮，可换网络后重试，或[下载 Windows 离线救援包 ZIP](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Windows-Offline-5.0.16.zip)。请勿删除插件数据目录。
 
 ## 5.0.15 · 自定义背景图
 
