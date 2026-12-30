@@ -1,6 +1,14 @@
 # Photoshop 修图插件更新记录
 
-适用于已安装兼容 5.x 宿主的用户。推荐使用最新签名包，旧版本供查阅。各版本包含完整面板和核心，无需依次安装。降级和覆盖安装受宿主版本检查限制。
+## 5.1.3 · Windows 快捷键恢复
+
+[Windows x64 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows.zip) · [发布说明](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3)
+
+- 在提示词框输入后，单击插件面板空白处可继续使用 PS 快捷键。保留中文输入、文本编辑及对话框操作。插件不会模拟 Alt+Tab 或代按 Delete。
+- 使用 Windows 原生组件释放并重新聚焦可见文档。多份文档并排时交回 PS 主窗口，避免选错文档。移除鼠标轮询和延迟重试。
+- 调整原生接口注册方式，启动时检查主线程响应。悬停版本号即可查看连接状态或 F 编号。
+- Windows 用户需退出 Photoshop 2026，完整解压后运行 `Install.bat`。安装器核对版本、备份旧插件，保留密钥和自定义配置。可用随包的 `Rollback.bat` 回退。
+- 5.0.17 至 5.1.2 为本地迭代，修复已合并到 5.1.3，无需逐版安装。macOS 继续使用 5.0.16。
 
 ## 5.0.16 · 页面切换、全局主题色与更新线路
 
@@ -54,6 +62,6 @@
 - 原图按需转换到 sRGB 并以 PNG 上传。返回图片格式由服务商决定。回贴增加缩放与位置检查。
 - 控件高度跟随字号。移除读取 API 文档入口，精简余额、地址与更新设置。5.0.9 至 5.0.12 可使用「检查更新」，5.0.13 起恢复手动读取本地包。
 
-## 签名包下载
+## 历史版本
 
-[下载 5.0.16](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.16.yxupdate) · [下载 5.0.15](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.15.yxupdate) · [下载 5.0.14](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.14.yxupdate) · [下载 5.0.13](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.13.yxupdate) · [下载 5.0.12](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.12.yxupdate) · [下载 5.0.11](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.11.yxupdate) · [下载 5.0.10](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.10.yxupdate) · [下载 5.0.9](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.9.yxupdate) · [下载 5.0.8](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.8.yxupdate) · [下载 5.0.7](https://raw.githubusercontent.com/kirsyuuji/ps-retouch-updates/main/Yingxiu-5.0.7.yxupdate)
+保留 [5.0.16 发布页](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.0.16) 和 [兼容旧版的签名包](./Yingxiu-5.0.16.yxupdate)。更早的签名包可在 Git 历史中查阅。

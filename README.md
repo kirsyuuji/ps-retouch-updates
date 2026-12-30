@@ -2,16 +2,27 @@
 
 在 Photoshop 里框选一块区域，写下修改要求，结果会自动回贴到原文档的新图层。内置 189 条常规预设，支持多图参考、前后对比和跨 PSD 并发。
 
-**免费开源** · [MIT 许可](./LICENSE) · [5.0.16 正式版](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.0.16) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
+**免费开源** · [MIT 许可](./LICENSE) · [Windows 5.1.3 正式版](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.1.3) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
 
 ## 下载与安装
 
-先保存作品并退出 Photoshop 2026。首次安装只需下载对应系统的完整包，解压后按下表操作。
+**Windows 5.1.3** 修复了输入提示词后快捷键失效的问题。点击插件面板空白处，即可继续用 B、V 等快捷键修图。
 
-| 系统 | 完整安装包 | 安装方式 |
+| Photoshop 2026 | 完整安装包 | 安装方式 |
 | --- | --- | --- |
-| Windows | **[下载 Windows 版](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip)** | 双击 `Install.bat` |
-| macOS | **[下载 Mac 版](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | 用 Finder 复制插件文件夹，尚未在 Mac 真机验证 |
+| Windows x64 | **[下载 5.1.3](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.1.3/PS-Retouch-5.1.3-Windows.zip)** | 解压后双击 `Install.bat`，适用于默认安装目录 |
+| macOS | **[下载 5.0.16](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | 用 Finder 复制插件文件夹，尚未在 Mac 真机验证 |
+
+**Windows 旧版升级**　这次包含原生组件，需用完整包升级一次。保存作品并完全退出 PS，运行 BAT，看到 `Done` 后重开 PS。在「插件 → 修图 → 设置」确认 **v5.1.3**。已保存的密钥、预设和偏好会保留。
+
+<details>
+<summary>快捷键仍无反应，或需要回退</summary>
+
+将鼠标悬停在版本号上。正常时会显示「Windows 原生焦点组件已连接 · 主线程已响应」。如果显示兼容模式，请在反馈中附上 F 编号、操作系统和 PS 版本。原生组件没有 Windows 发布者签名，请勿关闭系统安全防护。
+
+升级时安装器会备份原插件。要恢复上个版本，退出 PS，双击完整包里的 `Rollback.bat`。首次安装没有旧版可回退。
+
+</details>
 
 <details>
 <summary>Mac 安装路径与面板未显示时的检查方法</summary>
@@ -22,7 +33,7 @@
 
 </details>
 
-**GitHub 热更新**　打开「设置 → 检查更新」，确认版本后直接在面板内下载安装。插件会校验签名，保留已保存的密钥和自定义配置。网络不通时可下载 [签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate)，点「读取更新包」选择 `.yxupdate` 文件。
+**日常热更新**　在「设置 → 检查更新」查看并确认兼容的面板和脚本更新。插件会校验签名。旧版面板可能显示「已是最新版本」，仍需使用上方 Windows 完整包才能获得本次原生修复。
 
 ## 第一次修图
 
@@ -89,7 +100,7 @@
 - **服务商**　按接口选择自动、Chat 图像编辑或 MJ 图片引导，具体模型以服务商返回为准。MJ 可能重构原有画面。
 - **外观**　字号会带动控件尺寸调整。可更换主题色、背景色和背景图，背景图只在本机使用。
 - **更多设置**　可调校色强度，导入或导出预设与偏好。导出的 JSON 不含 API Key。
-- **更新**　先保存配置、处理待回贴任务，再点「检查更新」。查看说明并确认后重载面板。已有可回退版本时，可在更多设置里回退。
+- **更新**　保存配置、处理待回贴任务后，点「检查更新」。含原生组件的升级请按发布说明使用完整包。
 
 </details>
 
@@ -124,13 +135,13 @@
 <details>
 <summary>查看面板与核心代码</summary>
 
-[5.0.16 签名包](./Yingxiu-5.0.16.yxupdate) 是 JSON 文件。解析外层 JSON 后，再解析其中的 `body` 字符串，`ui` 为面板 HTML，`core` 为宿主核心 JavaScript。完整包中的 `bootstrap.js` 负责加载与验签。以下命令仅在本地查看代码，不执行包内脚本。
+解压 Windows 完整包，在 `Source/Focus.cpp` 查看焦点组件源码，编译方法见 `Source/BUILD.md`。`Syuuji-AI-4/bootstrap.js` 负责加载与验签。
 
-在仓库根目录运行，需安装 Node.js。
+进入解压后的 `Syuuji-AI-4` 目录，使用 Node.js 读取 `factory.yxupdate` 中的面板与宿主代码。以下命令只打印源码。
 
 ```sh
-node -e "const pkg=JSON.parse(require('fs').readFileSync('Yingxiu-5.0.16.yxupdate','utf8')); console.log(JSON.parse(pkg.body).ui)"
-node -e "const pkg=JSON.parse(require('fs').readFileSync('Yingxiu-5.0.16.yxupdate','utf8')); console.log(JSON.parse(pkg.body).core)"
+node -e "const pkg=JSON.parse(require('fs').readFileSync('factory.yxupdate','utf8')); console.log(JSON.parse(pkg.body).ui)"
+node -e "const pkg=JSON.parse(require('fs').readFileSync('factory.yxupdate','utf8')); console.log(JSON.parse(pkg.body).core)"
 ```
 
 </details>
