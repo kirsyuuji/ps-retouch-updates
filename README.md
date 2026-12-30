@@ -1,73 +1,136 @@
 # 修图 · Photoshop AI 插件
 
-在 Photoshop 中框选区域，用提示词和参考图编辑。结果会按任务记录回贴到原文档的新图层，支持多文档并发、前后对比和校色。使用外部模型需自行配置服务商账号，可能产生费用。
+在 Photoshop 里框选一块区域，写下修改要求，结果会自动回贴到原文档的新图层。内置 189 条常规预设，支持多图参考、前后对比和跨 PSD 并发。
 
-**正式版 5.0.16**　[发布页](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.0.16) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
+**免费开源** · [MIT 许可](./LICENSE) · [5.0.16 正式版](https://github.com/kirsyuuji/ps-retouch-updates/releases/tag/v5.0.16) · [更新记录](./CHANGELOG.md) · [反馈问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
 
-## 选择下载
+## 下载与安装
 
-| 使用场景 | 文件 | 操作 |
+先保存作品并退出 Photoshop 2026。首次安装只需下载对应系统的完整包，解压后按下表操作。
+
+| 系统 | 完整安装包 | 安装方式 |
 | --- | --- | --- |
-| Windows · Photoshop 2026 | **[Windows 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip)** | 完整解压后运行 Install.bat |
-| macOS · Photoshop 2026 | **[macOS 完整包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | Finder 手动安装，尚未在 Mac 真机验证 |
-| 已安装兼容版本 | [签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate) | 设置 → 读取更新包，选择 .yxupdate 文件 |
-| 可选预设 · 48 条 | [人像与 COS 精修预设](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Retouch-Presets-COS-v1.json) | 设置 → 更多设置 → 导入预设 |
+| Windows | **[下载 Windows 版](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-Windows.zip)** | 双击 `Install.bat` |
+| macOS | **[下载 Mac 版](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/PS-Retouch-5.0.16-macOS.zip)** | 用 Finder 复制插件文件夹，尚未在 Mac 真机验证 |
 
-首次安装请选择对应系统的完整包。GitHub 自动生成的 Source code 压缩包仅是发布仓库的快照。
+<details>
+<summary>Mac 安装路径与面板未显示时的检查方法</summary>
 
-## 首次安装
+在 Finder 按 ⇧⌘G，前往 `/Applications/Adobe Photoshop 2026/Plug-ins/`，将解压出的整个 `Syuuji-AI-4` 文件夹复制进去。使用自定义安装路径时，打开对应 Photoshop 版本的 Plug-ins 文件夹。
 
-先保存作品并完全退出 Photoshop，解压对应系统的 ZIP。若目标位置有同名插件，请先确认版本，避免合并覆盖。
+重开 Photoshop 前，确认能找到 `Plug-ins/Syuuji-AI-4/manifest.json`，避免多套一层文件夹。已有同名插件时先核对版本，避免合并覆盖。GitHub 自动生成的 Source code 压缩包是仓库快照，首次安装请下载表中的完整包。
 
-- **Windows**　双击 Install.bat。脚本检测 Photoshop 2026 默认安装目录，写入时可能需要管理员确认。自定义安装路径可按包内说明手动复制。
-- **macOS**　在 Finder 按 ⇧⌘G，前往 `/Applications/Adobe Photoshop 2026/Plug-ins/`，将解压出的整个 `Syuuji-AI-4` 文件夹复制进去。自定义路径请选择相应版本的 Plug-ins 目录。可参考 [UXP 手动安装说明](https://battleaxe.co/help/manual-install-uxp)。
+</details>
 
-安装完成后应能找到 `Plug-ins/Syuuji-AI-4/manifest.json`。重开 Photoshop，选择「插件 → 修图」。在设置里选择服务商，填写自己的密钥，测试并保存。先在测试文档中框选小范围，确认实际取图区域，写提示词或选预设生成。
+**GitHub 热更新**　打开「设置 → 检查更新」，确认版本后直接在面板内下载安装。插件会校验签名，保留已保存的密钥和自定义配置。网络不通时可下载 [签名热更新包](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Yingxiu-5.0.16.yxupdate)，点「读取更新包」选择 `.yxupdate` 文件。
 
-## 更新与数据
+## 第一次修图
 
-- 打开「设置 → 检查更新」并确认安装。已有「读取更新包」的版本也可用上表的签名包。无需逐版升级。
-- 更新前请保存设置并处理待回贴结果。更新会重载面板，沿用本机已保存的密钥和自定义配置。
-- 使用云端模型时，提示词、实际取图范围及所选参考图会发送给所选服务商。非标准画幅可能包含选区周边像素。背景图仅在本机使用。
-- [在线更新清单](./latest.json) · [历史签名包](./CHANGELOG.md#签名包下载)
+1. **连接模型**　重开 Photoshop，进入「插件 → 修图 → 设置」。选择服务商，填入自己的 API Key，点「测试」，选好模型后保存。
+2. **框选并生成**　在画布上选中要改的部位。回到首页，核对生成按钮下方的取图范围，输入要求或挑选预设，点「生成」。
+3. **对比结果**　回图后在对比区左右移动鼠标，查看修改前后。结果在新图层上，可以继续用蒙版修边。
 
-## 5.0.16 更新摘要
+> **试试衣服去皱**　只淡化袖口和前襟的杂乱压痕，保留肘部受力褶、布料织纹、接缝和原有光影。
 
-- 切换页面时复用预设列表并保留滚动位置。
-- 主题色同步导航、生成和确认按钮、预设选中项与当前进度。背景图按面板比例适配，文字与控件有独立底色。
-- 默认更新源连接失败时尝试 GitHub API 和 jsDelivr。继续要求安装前确认与签名验证。
+插件免费。当前使用云端模型，服务商可能收费。生成时会发送提示词、实际取图范围内的图像和选中的参考图。特殊画幅可能带入选区周边像素，请先确认素材授权。
 
-## 可选预设包
+## 面板导览
 
-预设包独立于插件更新。建议选择「仅导入预设」保留当前界面偏好。同系列相同正文会跳过。
+| 首页 · 直接改图 | 参考 · 按需开启 |
+| :--- | :--- |
+| <img src="./docs/ui/home.png" width="360" alt="首页的模型、提示词、生成和选区尺寸"> | <img src="./docs/ui/refs.png" width="360" alt="开启参考图后可导入图片或取选区"> |
+| 顶栏可以切换参考、预设、校色和分辨率。清空提示词后可撤销。 | 导入、拖放、粘贴图片，或点「取选区」。关闭参考后，本次生成不发送参考图。 |
 
-| 系列 | 数量 | 示例 |
+<details>
+<summary><strong>预设</strong>　6 个系列，189 条常规预设，支持自定义与排序</summary>
+
+<img src="./docs/ui/presets.png" width="360" alt="预设分类、天气标签和底部当前提示词">
+
+选择系列和类型，或直接搜索。点标签追加，再点一次取消。底部「当前提示词」可以继续修改，也能直接生成。常用写法可存为自己的预设，排序支持常用、A–Z 和 Z–A。
+
+| 系列 | 条数 | 适合处理 |
 | --- | ---: | --- |
-| 人像 | 8 | 粉底分界、舞台双色光、美瞳融合 |
-| 妆发 | 8 | 假发消塑料光、发缝遮网、贴面饰品 |
-| 材质 | 16 | 丝绒去压印、建模贴花、道具露芯、黑化钢 |
-| 修瑕 | 6 | 隐形吊线、固定夹、半透明纱边 |
-| 场景 | 5 | 棚布折线、透视接续、风雪积附 |
-| 特效 | 5 | 符文反射、逆光尘埃、呼吸白雾 |
+| 人像 | 37 | 皮肤纹理、肤色统一、自然精修 |
+| 修瑕 | 25 | 路人、穿帮和边缘瑕疵 |
+| 妆发 | 28 | 发际线、碎发和妆面细节 |
+| 材质 | 51 | 衣料去皱、金属质感和 COS 道具 |
+| 特效 | 29 | 火焰、冰霜和粒子 |
+| 场景 | 19 | 雨雪、薄雾和环境光 |
 
-## 问题反馈
+另有 [48 条人像与 COS 精修预设](https://github.com/kirsyuuji/ps-retouch-updates/releases/download/v5.0.16/Retouch-Presets-COS-v1.json)。在「设置 → 更多设置 → 导入预设」选择 JSON，再选「仅导入预设」保留当前界面偏好。
 
-请附上 Photoshop 版本、插件版本、复现步骤和脱敏后的报错。请勿公开密钥、客户图片、账号信息或含私人路径的日志。
+</details>
 
-## 第三方说明
+<details>
+<summary><strong>参考图</strong>　多图编号、取选区和历史记录</summary>
 
-部分取图范围计算代码来自 [PSBananaUXP](https://github.com/LiuYangArt/PSBananaUXP)，采用 ISC 许可。
+- 从 PS 取参考时，先框住参考素材，点「取选区」，再回到原图框选要修改的位置。
+- 点击缩略图可选用或取消，用箭头调整发送顺序。可以写「参考图 1 的色调，参考图 2 的布料纹理，保留原图构图」。
+- 当前可发送的数量和体积显示在缩略图下方。收起参考栏会保留本次会话的参考记录，点「清空」可提前移除，退出 PS 后清除。
 
-Copyright (c) LiuYang
+</details>
 
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
+<details>
+<summary><strong>生成与回贴</strong>　前后对比、校色和跨文档任务</summary>
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+<img src="./docs/ui/compare.png" width="360" alt="移动分隔线对比生成前后，下方显示本次任务">
+
+- 一次点击提交一个任务，最多同时处理三个任务。等待期间可以框选其他部位，也可以切换 PSD。请保留原文档，尽量避免在任务进行时裁切或缩放画布。
+- 插件根据任务记录回贴。模型仍可能改变边缘、比例或颜色，建议放大检查。需要校色时选中回图图层，点击顶栏半圆图标，匹配下方图像的颜色与明度。
+- 展开「本次任务」查看记录。若已生成但回贴失败，优先选「重试回贴」或「另存」，避免重复计费。退出 PS 前请处理需要保留的结果。
+
+</details>
+
+<details>
+<summary><strong>设置</strong>　服务商、外观、备份与 GitHub 热更新</summary>
+
+<img src="./docs/ui/settings.png" width="360" alt="服务商配置、字号、背景、主题色、检查更新和更多设置">
+
+- **服务商**　按接口选择自动、Chat 图像编辑或 MJ 图片引导，具体模型以服务商返回为准。MJ 可能重构原有画面。
+- **外观**　字号会带动控件尺寸调整。可更换主题色、背景色和背景图，背景图只在本机使用。
+- **更多设置**　可调校色强度，导入或导出预设与偏好。导出的 JSON 不含 API Key。
+- **更新**　先保存配置、处理待回贴任务，再点「检查更新」。查看说明并确认后重载面板。已有可回退版本时，可在更多设置里回退。
+
+</details>
+
+<details>
+<summary><strong>RunningHub</strong>　选择工作流并配置节点</summary>
+
+<img src="./docs/ui/workflow.png" width="360" alt="RunningHub 工作流名称、ID 和配置节点入口">
+
+在设置中选择 RunningHub 并配置密钥，选择或添加工作流。按实际工作流填写原图、提示词和可选参考图节点。核对名称与 ID 后保存。需要在首页继续编辑工作流提示词时，点「追加」。
+
+</details>
+
+以上截图来自 5.0.16 离线演示，示例图用于说明操作。**本地 ComfyUI 工作流桥接**已列入后续计划，当前版本尚未接入。
+
+## 交流与反馈
+
+**QQ 群 1132524469** · 你想修出怎样的人生　｜　[GitHub 项目](https://github.com/kirsyuuji/ps-retouch-updates) · [提交问题](https://github.com/kirsyuuji/ps-retouch-updates/issues/new/choose)
+
+<details>
+<summary>扫码进群，获取热更新包与版本通知</summary>
+
+<img src="./docs/ui/qq.png" width="232" alt="QQ群二维码，群号 1132524469">
+
+反馈时请附系统、Photoshop 和插件版本，以及复现步骤。请遮挡密钥、账号、客户照片与私人路径。
+
+</details>
+
+## 开源许可
+
+本项目的原创插件代码与文档采用 [MIT 许可证](./LICENSE)。允许使用、修改、分发和商用，分发副本或实质部分时须保留版权与许可声明。PSBananaUXP 和 TweetNaCl.js 沿用各自的[第三方许可](./THIRD-PARTY-NOTICES.md)。
+
+<details>
+<summary>查看面板与核心代码</summary>
+
+[5.0.16 签名包](./Yingxiu-5.0.16.yxupdate) 是 JSON 文件。解析外层 JSON 后，再解析其中的 `body` 字符串，`ui` 为面板 HTML，`core` 为宿主核心 JavaScript。完整包中的 `bootstrap.js` 负责加载与验签。以下命令仅在本地查看代码，不执行包内脚本。
+
+在仓库根目录运行，需安装 Node.js。
+
+```sh
+node -e "const pkg=JSON.parse(require('fs').readFileSync('Yingxiu-5.0.16.yxupdate','utf8')); console.log(JSON.parse(pkg.body).ui)"
+node -e "const pkg=JSON.parse(require('fs').readFileSync('Yingxiu-5.0.16.yxupdate','utf8')); console.log(JSON.parse(pkg.body).core)"
+```
+
+</details>
